@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد أيقونات مواعيدي</title>
+<style>
+  body {
+    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    margin: 0;
+    padding: 24px 16px;
+    text-align: center;
+  }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { color: #94a3b8; line-height: 1.8; max-width: 560px; margin: 0 auto 18px; }
+  .grid {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+    margin-bottom: 22px;
+  }
+  .item {
+    background: #1e293b; border: 1px solid #334155; border-radius: 16px;
+    padding: 14px; min-width: 200px;
+  }
+  .item canvas { display: block; margin: 0 auto 10px; border-radius: 22px; background: #6366f1; }
+  .item small { display: block; color: #94a3b8; margin-bottom: 10px; }
+  button {
+    min-height: 44px; border: 0; border-radius: 12px; padding: 10px 18px;
+    background: #6366f1; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+    margin: 4px;
+  }
+  button.ghost { background: #253349; border: 1px solid #334155; }
+  button:hover { filter: brightness(1.1); }
+  #status { margin-top: 14px; min-height: 22px; color: #22c55e; }
+</style>
+</head>
+<body>
+
+<h1>مولّد أيقونات التطبيق</h1>
+<p>
+  اضغط زر التنزيل لكل أيقونة، أو «تنزيل الكل». ضع الملفات الثلاثة في نفس المجلد الذي يحتوي
+  <strong>index.html</strong> بنفس الأسماء الظاهرة تحت كل صورة.
+</p>
+
+<div class="grid" id="previews"></div>
+
+<button id="downloadAll" type="button">تنزيل الكل</button>
+<div id="status" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // الأيقونات المطلوبة: اسم الملف ومقاسه
+  var ICONS = [
+    { file: 'icon-192.png', size: 192, label: 'للأندرويد والـ PWA (192×192)' },
+    { file: 'icon-512.png', size: 512, label: 'للأندرويد والـ PWA (512×512)' },
+    { file: 'apple-touch-icon.png', size: 180, label: 'لأيقونة الآيفون (180×180)' }
+  ];
+
+  // رسم rounded rectangle يدوياً لأن roundRect غير متوفر في بعض المتصفحات القديمة
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h);
+    ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+
+  // يرسم أيقونة تقويم بدون الاعتماد على الخطوط أو الإيموجي
+  function drawIcon(size) {
+    var canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    var ctx = canvas.getContext('2d');
+
+    // خلفية متدرجة كاملة (بدون شفافية، مهم لأيقونة الآيفون)
+    var grad = ctx.createLinearGradient(0, 0, size, size);
+    grad.addColorStop(0, '#6366f1');
+    grad.addColorStop(1, '#8b5cf6');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+
+    // بطاقة التقويم
+    var m = size * 0.2;
+    var w = size - m * 2;
+    var top = size * 0.3;
+    var h = size - top - size * 0.2;
+    ctx.fillStyle = '#ffffff';
+    roundRect(ctx, m, top, w, h, size * 0.07);
+    ctx.fill();
+
+    // الشريط العلوي للتقويم
+    ctx.fillStyle = '#4f46e5';
+    roundRect(ctx, m, top, w, size * 0.14, size * 0.07);
+    ctx.fill();
+    ctx.fillRect(m, top + size * 0.08, w, size * 0.06);
+
+    // حلقتا التعليق أعلى التقويم
+    ctx.fillStyle = '#ffffff';
+    var ringW = size * 0.05;
+    var ringH = size * 0.1;
+    roundRect(ctx, size * 0.34, top - ringH * 0.55, ringW, ringH, ringW / 2);
+    ctx.fill();
+    roundRect(ctx, size * 0.66 - ringW, top - ringH * 0.55, ringW, ringH, ringW / 2);
+    ctx.fill();
+
+    // نقاط تمثل الأيام (شبكة 3×2)
+    ctx.fillStyle = '#6366f1';
+    var dot = size * 0.07;
+    var gapX = w * 0.22;
+    var startX = m + w * 0.22;
+    var rows = [top + h * 0.45, top + h * 0.7];
+    rows.forEach(function (ry) {
+      for (var i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.arc(startX + i * gapX, ry, dot / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+
+    return canvas;
+  }
+
+  function downloadCanvas(canvas, fileName) {
+    canvas.toBlob(function (blob) {
+      if (!blob) {
+        setStatus('تعذر إنشاء الملف: ' + fileName, true);
+        return;
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    }, 'image/png');
+  }
+
+  function setStatus(text, isError) {
+    var el = document.getElementById('status');
+    el.textContent = text;
+    el.style.color = isError ? '#ef4444' : '#22c55e';
+  }
+
+  // بناء المعاينات وأزرار التنزيل
+  var previews = document.getElementById('previews');
+  var canvases = {};
+  ICONS.forEach(function (icon) {
+    var canvas = drawIcon(icon.size);
+    canvases[icon.file] = canvas;
+
+    var box = document.createElement('div');
+    box.className = 'item';
+
+    var shown = document.createElement('canvas');
+    shown.width = icon.size;
+    shown.height = icon.size;
+    shown.style.width = Math.min(icon.size, 150) + 'px';
+    shown.style.height = Math.min(icon.size, 150) + 'px';
+    shown.getContext('2d').drawImage(canvas, 0, 0);
+
+    var name = document.createElement('small');
+    name.textContent = icon.file + ' — ' + icon.label;
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ghost';
+    btn.textContent = 'تنزيل ' + icon.file;
+    btn.addEventListener('click', function () {
+      downloadCanvas(canvases[icon.file], icon.file);
+      setStatus('تم تجهيز ' + icon.file);
+    });
+
+    box.appendChild(shown);
+    box.appendChild(name);
+    box.appendChild(btn);
+    previews.appendChild(box);
+  });
+
+  // تنزيل الكل بالتتابع (المتصفحات قد تحجب تنزيلات متعددة متزامنة)
+  document.getElementById('downloadAll').addEventListener('click', function () {
+    var i = 0;
+    setStatus('جارٍ تنزيل الملفات...');
+    (function next() {
+      if (i >= ICONS.length) {
+        setStatus('تم تنزيل الأيقونات الثلاث. ضعها بجانب index.html.');
+        return;
+      }
+      var icon = ICONS[i++];
+      downloadCanvas(canvases[icon.file], icon.file);
+      setTimeout(next, 700);
+    })();
+  });
+})();
+</script>
+</body>
+</html>
