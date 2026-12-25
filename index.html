@@ -2,330 +2,59 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="تطبيق المواعيد والمهام مع مزامنة بين الأجهزة وتذكيرات فورية">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مواعيدي">
 <title>مواعيدي — تطبيق المواعيد والمهام</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; }
-:root {
-  --bg-1: #0f172a;
-  --bg-2: #1e1b4b;
-  --card: #1e293b;
-  --card-2: #253349;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --border: #334155;
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --danger: #ef4444;
-  --danger-soft: rgba(239, 68, 68, 0.15);
-  --success: #22c55e;
-  --warning: #f59e0b;
-  --input: #0f172a;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --radius: 16px;
-  --c-high: #ef4444;
-  --c-medium: #f59e0b;
-  --c-normal: #22c55e;
-}
-[data-theme="light"] {
-  --bg-1: #eef2ff;
-  --bg-2: #f8fafc;
-  --card: #ffffff;
-  --card-2: #f8fafc;
-  --text: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --input: #ffffff;
-  --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-}
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
-  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
-  background-attachment: fixed;
-  color: var(--text);
-  line-height: 1.6;
-}
-[hidden] { display: none !important; }
-button, input, select, textarea { font: inherit; color: inherit; }
-h1, h2, h3, p { margin: 0; }
-
-/* ===== Buttons ===== */
-.btn {
-  border: 1px solid var(--border);
-  background: var(--card-2);
-  padding: 9px 16px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background .2s, transform .1s, opacity .2s;
-  white-space: nowrap;
-}
-.btn:hover { transform: translateY(-1px); }
-.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
-.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-.btn.primary:hover { background: var(--primary-hover); }
-.btn.ghost { background: transparent; }
-.btn.danger { color: var(--danger); border-color: var(--danger-soft); }
-.btn.danger:hover { background: var(--danger-soft); }
-.btn.small { padding: 6px 12px; font-size: 14px; }
-.btn.block { width: 100%; padding: 12px; font-weight: 700; }
-.icon-btn {
-  position: relative;
-  width: 40px; height: 40px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--card);
-  cursor: pointer;
-  font-size: 18px;
-  display: grid; place-items: center;
-}
-.icon-btn:hover { background: var(--card-2); }
-.link-btn { background: none; border: none; color: var(--primary); cursor: pointer; font-size: 14px; }
-.badge {
-  position: absolute; top: -6px; inset-inline-end: -6px;
-  min-width: 20px; height: 20px; padding: 0 5px;
-  border-radius: 10px; background: var(--danger); color: #fff;
-  font-size: 12px; font-weight: 700; display: grid; place-items: center;
-}
-
-/* ===== Forms ===== */
-.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-.field label, .label { font-size: 14px; color: var(--muted); font-weight: 600; }
-.field input, .field select, .field textarea,
-.toolbar input, .toolbar select, .search-input {
-  background: var(--input);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-  outline: none;
-  transition: border-color .2s, box-shadow .2s;
-}
-.field input:focus, .field select:focus, .field textarea:focus,
-.toolbar input:focus, .toolbar select:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
-}
-.field input.invalid { border-color: var(--danger); }
-.field textarea { resize: vertical; min-height: 80px; }
-.err { color: var(--danger); font-size: 13px; min-height: 0; }
-.form-msg { font-size: 14px; color: var(--danger); min-height: 20px; margin-bottom: 10px; }
-.check { display: flex; align-items: center; gap: 8px; color: var(--muted); margin: 4px 0 14px; cursor: pointer; }
-.pass-wrap { position: relative; }
-.pass-wrap input { width: 100%; padding-inline-end: 64px; }
-.eye {
-  position: absolute; top: 50%; transform: translateY(-50%);
-  inset-inline-end: 8px; background: none; border: none;
-  color: var(--primary); cursor: pointer; font-size: 13px; font-weight: 700;
-}
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-/* ===== Auth ===== */
-.auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
-.auth-card {
-  width: min(440px, 100%);
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  box-shadow: var(--shadow);
-  padding: 28px 24px;
-}
-.brand { text-align: center; margin-bottom: 20px; }
-.logo {
-  width: 64px; height: 64px; margin: 0 auto 10px;
-  border-radius: 18px; background: linear-gradient(135deg, var(--primary), #8b5cf6);
-  display: grid; place-items: center; font-size: 30px; color: #fff;
-}
-.brand h1 { font-size: 24px; font-weight: 800; }
-.sub { color: var(--muted); font-size: 14px; }
-.tabs {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-  background: var(--card-2); border-radius: 12px; padding: 4px; margin-bottom: 20px;
-}
-.tab {
-  border: none; background: transparent; padding: 10px; border-radius: 9px;
-  cursor: pointer; color: var(--muted); font-weight: 700;
-}
-.tab.active { background: var(--primary); color: #fff; }
-.local-note {
-  margin-top: 18px; text-align: center; font-size: 12.5px;
-  color: var(--muted); background: var(--card-2);
-  border-radius: 10px; padding: 10px;
-}
-
-/* ===== App layout ===== */
-.topbar {
-  position: sticky; top: 0; z-index: 30;
-  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-  padding: 12px 20px;
-  background: color-mix(in srgb, var(--card) 85%, transparent);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.brand-sm { font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 8px; }
-.top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.bell-wrap { position: relative; }
-.dropdown {
-  position: absolute; top: 48px; inset-inline-end: 0;
-  width: min(340px, 90vw);
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 14px; box-shadow: var(--shadow); z-index: 40; overflow: hidden;
-}
-.dd-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--border); }
-.notif-list { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; }
-.notif-list li { padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
-.notif-list li.unread { background: rgba(99, 102, 241, 0.1); }
-.notif-list li small { color: var(--muted); font-size: 12px; }
-.notif-list li.empty-li { color: var(--muted); justify-content: center; text-align: center; }
-.user-chip { display: flex; align-items: center; gap: 8px; font-weight: 700; }
-.avatar {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), #8b5cf6);
-  color: #fff; display: grid; place-items: center; font-weight: 800;
-}
-.container { max-width: 1000px; margin: 0 auto; padding: 20px 16px 60px; }
-.perm-bar {
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px;
-}
-.perm-bar small { color: var(--muted); }
-
-/* ===== Stats ===== */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 18px; }
-.stat {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
-  display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 14px;
-}
-.stat-num { font-size: 28px; font-weight: 800; color: var(--text); }
-.stat.s-overdue .stat-num { color: var(--danger); }
-.stat.s-completed .stat-num { color: var(--success); }
-.stat.s-today .stat-num { color: var(--warning); }
-
-/* ===== Toolbar ===== */
-.toolbar { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-.toolbar input, .toolbar select { width: 100%; }
-.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-.chip {
-  border: 1px solid var(--border); background: var(--card);
-  border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 14px;
-}
-.chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-.actions-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-.file-btn { display: inline-flex; align-items: center; cursor: pointer; }
-
-/* ===== Appointment cards ===== */
-.list { display: flex; flex-direction: column; gap: 12px; }
-.appt {
-  background: var(--card); border: 1px solid var(--border);
-  border-inline-start: 4px solid var(--c-normal);
-  border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);
-  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  transition: opacity .35s, transform .35s, background .3s;
-}
-.appt.prio-high { border-inline-start-color: var(--c-high); }
-.appt.prio-medium { border-inline-start-color: var(--c-medium); }
-.appt.prio-normal { border-inline-start-color: var(--c-normal); }
-.appt.is-done { opacity: .6; }
-.appt.is-done .appt-title { text-decoration: line-through; }
-.appt.flash-done { transform: scale(.97); opacity: .4; }
-.appt-main { display: flex; gap: 12px; align-items: flex-start; flex: 1; min-width: 220px; }
-.check {
-  width: 26px; height: 26px; flex-shrink: 0; margin-top: 2px;
-  border-radius: 8px; border: 2px solid var(--primary);
-  background: transparent; cursor: pointer; color: #fff; font-weight: 800;
-  display: grid; place-items: center;
-}
-.check.on { background: var(--success); border-color: var(--success); }
-.appt-body { flex: 1; min-width: 0; }
-.appt-title { font-size: 17px; font-weight: 700; word-break: break-word; }
-.appt-desc { color: var(--muted); font-size: 14px; margin-top: 4px; white-space: pre-wrap; word-break: break-word; }
-.meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.pill {
-  font-size: 12.5px; padding: 3px 10px; border-radius: 999px;
-  background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
-}
-.pill.prio { color: var(--text); }
-.pill.st-overdue { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
-.pill.st-completed { background: rgba(34, 197, 94, 0.15); color: var(--success); border-color: transparent; }
-.pill.st-upcoming { background: rgba(99, 102, 241, 0.15); color: var(--primary); border-color: transparent; }
-.appt-actions { display: flex; gap: 8px; align-items: center; }
-.empty {
-  text-align: center; padding: 40px 20px; color: var(--muted);
-  background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius);
-}
-.empty .big { font-size: 48px; margin-bottom: 8px; }
-
-/* ===== Modal ===== */
-.modal {
-  position: fixed; inset: 0; z-index: 60;
-  background: rgba(2, 6, 23, 0.65);
-  display: grid; place-items: center; padding: 16px;
-}
-.modal-box {
-  width: min(560px, 100%); max-height: 92vh; overflow-y: auto;
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 18px; box-shadow: var(--shadow); padding: 22px;
-}
-.modal-box h2 { font-size: 20px; margin-bottom: 16px; }
-.modal-actions { display: flex; justify-content: flex-start; gap: 10px; margin-top: 8px; flex-direction: row-reverse; }
-.confirm-box { width: min(420px, 100%); }
-.confirm-box p { margin-bottom: 18px; line-height: 1.8; }
-
-/* ===== Toasts ===== */
-.toast-container {
-  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-  width: min(420px, 92vw);
-  display: flex; flex-direction: column-reverse; gap: 10px; z-index: 80;
-}
-.toast {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 14px; box-shadow: var(--shadow); padding: 12px 14px;
-  font-size: 14px; animation: slideUp .3s ease;
-}
-.toast-success { border-inline-start: 4px solid var(--success); }
-.toast-error { border-inline-start: 4px solid var(--danger); }
-.toast-info { border-inline-start: 4px solid var(--primary); }
-.toast-reminder { border-inline-start: 4px solid var(--warning); }
-.toast-head { font-weight: 800; margin-bottom: 4px; }
-.toast-body { color: var(--muted); margin-bottom: 10px; word-break: break-word; }
-@keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-
-@media (max-width: 720px) {
-  .toolbar { grid-template-columns: 1fr 1fr; }
-  .toolbar input { grid-column: 1 / -1; }
-  .grid2 { grid-template-columns: 1fr; }
-  .topbar { padding: 10px 12px; }
-  .appt-actions { width: 100%; justify-content: flex-start; }
-}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-<!-- ===================== شاشة الدخول / التسجيل ===================== -->
-<section id="authScreen" class="auth-wrap">
+<!-- رسالة تظهر إذا لم يُضبط config.js -->
+<section id="configError" class="auth-wrap" hidden>
+  <div class="auth-card">
+    <h1>الإعداد غير مكتمل</h1>
+    <p class="sub" style="margin-top:12px;line-height:1.9">
+      لم يتم العثور على ملف <strong>config.js</strong> أو قيمه غير مكتملة.
+      انسخ <strong>config.example.js</strong> إلى <strong>config.js</strong> وضع فيه بيانات مشروع Supabase،
+      ثم حدّث الصفحة. التفاصيل في ملف SETUP.md.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== المصادقة ===================== -->
+<section id="authScreen" class="auth-wrap" hidden>
   <div class="auth-card">
     <div class="brand">
       <div class="logo">📅</div>
       <h1>مواعيدي والمهام</h1>
-      <p class="sub">نظّم يومك وتابع مواعيدك في مكان واحد</p>
+      <p class="sub">نظّم يومك وتابع مواعيدك على كل أجهزتك</p>
     </div>
 
-    <div class="tabs" role="tablist">
+    <div class="tabs" id="authTabs" role="tablist">
       <button class="tab active" data-tab="login" type="button">تسجيل الدخول</button>
       <button class="tab" data-tab="register" type="button">إنشاء حساب جديد</button>
     </div>
 
-    <form id="loginForm" novalidate>
+    <p class="form-msg" id="authMsg"></p>
+
+    <!-- تسجيل الدخول -->
+    <form id="loginForm" class="panel" data-panel="login" novalidate>
       <div class="field">
         <label for="loginEmail">البريد الإلكتروني</label>
-        <input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com">
+        <input id="loginEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com">
         <small class="err" id="loginEmailErr"></small>
       </div>
       <div class="field">
@@ -336,12 +65,12 @@ h1, h2, h3, p { margin: 0; }
         </div>
         <small class="err" id="loginPassErr"></small>
       </div>
-      <label class="check"><input type="checkbox" id="rememberMe"> تذكرني</label>
-      <p class="form-msg" id="loginMsg"></p>
       <button class="btn primary block" type="submit">دخول</button>
+      <button class="link-btn center" id="forgotBtn" type="button">نسيت كلمة المرور؟</button>
     </form>
 
-    <form id="registerForm" novalidate hidden>
+    <!-- إنشاء حساب -->
+    <form id="registerForm" class="panel" data-panel="register" novalidate hidden>
       <div class="field">
         <label for="rName">الاسم الكامل</label>
         <input id="rName" type="text" autocomplete="name">
@@ -349,11 +78,11 @@ h1, h2, h3, p { margin: 0; }
       </div>
       <div class="field">
         <label for="rEmail">البريد الإلكتروني</label>
-        <input id="rEmail" type="email" autocomplete="email" placeholder="name@example.com">
+        <input id="rEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com">
         <small class="err" id="rEmailErr"></small>
       </div>
       <div class="field">
-        <label for="rPass">كلمة المرور</label>
+        <label for="rPass">كلمة المرور (6 أحرف على الأقل)</label>
         <div class="pass-wrap">
           <input id="rPass" type="password" autocomplete="new-password">
           <button type="button" class="eye" data-eye="rPass">إظهار</button>
@@ -368,11 +97,40 @@ h1, h2, h3, p { margin: 0; }
         </div>
         <small class="err" id="rConfirmErr"></small>
       </div>
-      <p class="form-msg" id="registerMsg"></p>
       <button class="btn primary block" type="submit">إنشاء الحساب</button>
     </form>
 
-    <p class="local-note">🔒 الحسابات والبيانات محفوظة محلياً داخل هذا المتصفح فقط، ولن تظهر على أي جهاز أو متصفح آخر.</p>
+    <!-- نسيت كلمة المرور -->
+    <form id="forgotForm" class="panel" data-panel="forgot" novalidate hidden>
+      <div class="field">
+        <label for="forgotEmail">البريد الإلكتروني المسجّل</label>
+        <input id="forgotEmail" type="email" inputmode="email" autocomplete="email">
+        <small class="err" id="forgotEmailErr"></small>
+      </div>
+      <button class="btn primary block" type="submit">إرسال رابط إعادة التعيين</button>
+      <button class="link-btn center" id="backToLoginBtn" type="button">رجوع لتسجيل الدخول</button>
+    </form>
+
+    <!-- تعيين كلمة مرور جديدة (بعد الضغط على رابط البريد) -->
+    <form id="recoveryForm" class="panel" data-panel="recovery" novalidate hidden>
+      <div class="field">
+        <label for="newPass">كلمة المرور الجديدة</label>
+        <div class="pass-wrap">
+          <input id="newPass" type="password" autocomplete="new-password">
+          <button type="button" class="eye" data-eye="newPass">إظهار</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="newPassConfirm">تأكيد كلمة المرور الجديدة</label>
+        <div class="pass-wrap">
+          <input id="newPassConfirm" type="password" autocomplete="new-password">
+          <button type="button" class="eye" data-eye="newPassConfirm">إظهار</button>
+        </div>
+      </div>
+      <button class="btn primary block" type="submit">حفظ كلمة المرور</button>
+    </form>
+
+    <p class="local-note">☁️ حساباتك ومواعيدك محفوظة على السحابة ومتاحة على كل أجهزتك بنفس الإيميل.</p>
   </div>
 </section>
 
@@ -386,29 +144,36 @@ h1, h2, h3, p { margin: 0; }
           🔔<span id="bellBadge" class="badge" hidden>0</span>
         </button>
         <div id="notifDropdown" class="dropdown" hidden>
-          <div class="dd-head">
-            <strong>الإشعارات</strong>
-            <button id="clearNotifsBtn" class="link-btn" type="button">مسح الكل</button>
-          </div>
+          <div class="dd-head"><strong>الإشعارات</strong></div>
           <ul id="notifList" class="notif-list"></ul>
         </div>
       </div>
       <button id="soundBtn" class="icon-btn" type="button" title="الصوت">🔊</button>
-      <button id="themeBtn" class="icon-btn" type="button" title="الوضع">🌙</button>
+      <button id="themeBtn" class="icon-btn" type="button" title="الوضع">☀️</button>
       <div class="user-chip">
         <span id="userAvatar" class="avatar"></span>
-        <span id="userName"></span>
+        <span id="userName" class="user-name"></span>
       </div>
-      <button id="logoutBtn" class="btn ghost small" type="button">تسجيل الخروج</button>
+      <button id="logoutBtn" class="btn ghost small" type="button">خروج</button>
     </div>
   </header>
 
+  <div id="iosBanner" class="ios-banner" hidden>
+    <span>📱 <strong>على الآيفون:</strong> افتح الموقع في Safari، اضغط زر المشاركة ثم <strong>«إضافة إلى الشاشة الرئيسية»</strong>، وافتح التطبيق من الأيقونة حتى تعمل إشعارات الخلفية.</span>
+    <button id="iosBannerClose" class="icon-btn small-x" type="button" aria-label="إغلاق">✕</button>
+  </div>
+
   <section class="container">
-    <div class="perm-bar">
-      <span>إشعارات المتصفح: <strong id="notifPermText">—</strong></span>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <small>الصوت يعمل بعد أول نقرة في الصفحة</small>
-        <button id="enableNotifBtn" class="btn small" type="button">تفعيل إشعارات المتصفح</button>
+    <!-- حالة الإشعارات على هذا الجهاز -->
+    <div class="push-card">
+      <div class="push-info">
+        <strong>إشعارات هذا الجهاز</strong>
+        <span id="pushStatus" class="push-status off">...</span>
+      </div>
+      <div class="push-actions">
+        <button id="enablePushBtn" class="btn primary small" type="button">تفعيل الإشعارات</button>
+        <button id="testPushBtn" class="btn small" type="button" hidden>إرسال إشعار تجريبي</button>
+        <button id="disablePushBtn" class="btn small danger" type="button" hidden>إلغاء على هذا الجهاز</button>
       </div>
     </div>
 
@@ -422,22 +187,22 @@ h1, h2, h3, p { margin: 0; }
 
     <div class="toolbar">
       <input id="searchInput" type="search" placeholder="ابحث بالعنوان أو الوصف...">
-      <select id="priorityFilter">
+      <select id="priorityFilter" aria-label="فلتر الأولوية">
         <option value="all">كل الأولويات</option>
         <option value="high">عالية</option>
         <option value="medium">متوسطة</option>
         <option value="normal">عادية</option>
       </select>
-      <select id="categoryFilter">
+      <select id="categoryFilter" aria-label="فلتر التصنيف">
         <option value="all">كل التصنيفات</option>
         <option value="work">عمل</option>
         <option value="study">دراسة</option>
         <option value="personal">شخصي</option>
         <option value="other">أخرى</option>
       </select>
-      <select id="sortSelect">
-        <option value="time">ترتيب: الأقرب زمنياً</option>
-        <option value="priority">ترتيب: الأعلى أولوية</option>
+      <select id="sortSelect" aria-label="الترتيب">
+        <option value="time">الأقرب زمنياً</option>
+        <option value="priority">الأعلى أولوية</option>
       </select>
     </div>
 
@@ -450,10 +215,10 @@ h1, h2, h3, p { margin: 0; }
     </div>
 
     <div class="actions-row">
-      <button id="addBtn" class="btn primary" type="button">+ موعد جديد</button>
-      <button id="exportBtn" class="btn ghost" type="button">تصدير (JSON)</button>
+      <button id="addBtn" class="btn primary desktop-only" type="button">+ موعد جديد</button>
+      <button id="exportBtn" class="btn ghost" type="button">تصدير نسخة احتياطية</button>
       <label class="btn ghost file-btn">
-        استيراد (JSON)
+        استيراد نسخة
         <input type="file" id="importInput" accept="application/json,.json" hidden>
       </label>
     </div>
@@ -464,6 +229,8 @@ h1, h2, h3, p { margin: 0; }
       <p>لا توجد مواعيد مطابقة. أضف موعدك الأول أو غيّر الفلاتر.</p>
     </div>
   </section>
+
+  <button id="fab" class="fab mobile-only" type="button" aria-label="إضافة موعد">+</button>
 </main>
 
 <!-- ===================== نافذة إضافة / تعديل موعد ===================== -->
@@ -477,8 +244,8 @@ h1, h2, h3, p { margin: 0; }
         <small class="err" id="fTitleErr"></small>
       </div>
       <div class="field">
-        <label for="fDesc">الوصف / ملاحظات (اختياري)</label>
-        <textarea id="fDesc" rows="3" maxlength="500"></textarea>
+        <label for="fNotes">الوصف / ملاحظات (اختياري)</label>
+        <textarea id="fNotes" rows="3" maxlength="500"></textarea>
       </div>
       <div class="grid2">
         <div class="field">
@@ -498,7 +265,7 @@ h1, h2, h3, p { margin: 0; }
           <select id="fPriority">
             <option value="high">عالية</option>
             <option value="medium">متوسطة</option>
-            <option value="normal" selected>عادية</option>
+            <option value="normal">عادية</option>
           </select>
         </div>
         <div class="field">
@@ -506,7 +273,7 @@ h1, h2, h3, p { margin: 0; }
           <select id="fCategory">
             <option value="work">عمل</option>
             <option value="study">دراسة</option>
-            <option value="personal" selected>شخصي</option>
+            <option value="personal">شخصي</option>
             <option value="other">أخرى</option>
           </select>
         </div>
@@ -516,7 +283,7 @@ h1, h2, h3, p { margin: 0; }
         <select id="fReminder">
           <option value="0">في نفس الموعد</option>
           <option value="5">قبل 5 دقائق</option>
-          <option value="15" selected>قبل 15 دقيقة</option>
+          <option value="15">قبل 15 دقيقة</option>
           <option value="30">قبل 30 دقيقة</option>
           <option value="60">قبل ساعة</option>
           <option value="-1">بدون تذكير</option>
@@ -524,7 +291,7 @@ h1, h2, h3, p { margin: 0; }
       </div>
       <p class="form-msg" id="fMsg"></p>
       <div class="modal-actions">
-        <button type="submit" class="btn primary">حفظ</button>
+        <button type="submit" class="btn primary" id="saveApptBtn">حفظ</button>
         <button type="button" class="btn ghost" id="cancelApptBtn">إلغاء</button>
       </div>
     </form>
@@ -537,1061 +304,16 @@ h1, h2, h3, p { margin: 0; }
     <h2>تأكيد الإجراء</h2>
     <p id="confirmText"></p>
     <div class="modal-actions">
-      <button type="button" class="btn danger" id="confirmYes">نعم، احذف</button>
+      <button type="button" class="btn danger" id="confirmYes">نعم، متابعة</button>
       <button type="button" class="btn ghost" id="confirmNo">إلغاء</button>
     </div>
   </div>
 </div>
 
-<script>
-(function () {
-  'use strict';
-
-  /* ================= ثوابت ================= */
-  const STORE = {
-    USERS: 'todo_app_users_v1',
-    APPTS: 'todo_app_appointments_v1',
-    SESSION: 'todo_app_session_v1',
-    THEME: 'todo_app_theme_v1',
-    SOUND: 'todo_app_sound_v1',
-    NOTIFS: 'todo_app_notifs_v1'
-  };
-  const BASE_TITLE = 'مواعيدي — تطبيق المواعيد والمهام';
-  const PRIORITY = { high: 'عالية', medium: 'متوسطة', normal: 'عادية' };
-  const PRIORITY_RANK = { high: 0, medium: 1, normal: 2 };
-  const CATEGORY = { work: 'عمل', study: 'دراسة', personal: 'شخصي', other: 'أخرى' };
-  const REMINDER = {
-    '-1': 'بدون تذكير',
-    '0': 'في نفس الموعد',
-    '5': 'قبل 5 دقائق',
-    '15': 'قبل 15 دقيقة',
-    '30': 'قبل 30 دقيقة',
-    '60': 'قبل ساعة'
-  };
-  const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
-
-  /* ================= حالة التطبيق ================= */
-  let currentUser = null;
-  let editingId = null;
-  let confirmAction = null;
-  let audioCtx = null;
-  let soundOn = true;
-  let flashTimer = null;
-  let flashOn = false;
-  let reminderTimer = null;
-  let refreshTimer = null;
-  const touched = {};
-  const filters = { status: 'all', priority: 'all', category: 'all', search: '', sort: 'time' };
-
-  /* ================= أدوات عامة ================= */
-  const $ = (id) => document.getElementById(id);
-
-  function escapeHTML(value) {
-    return String(value === undefined || value === null ? '' : value)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function uid() {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
-  }
-
-  function pad(n) { return String(n).padStart(2, '0'); }
-
-  function todayStr() {
-    const d = new Date();
-    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-  }
-
-  function normEmail(e) { return String(e || '').trim().toLowerCase(); }
-
-  function setErr(id, msg) { $(id).textContent = msg || ''; }
-
-  /* ================= تخزين محلي آمن ================= */
-  function readJSON(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      if (raw === null) return fallback;
-      const value = JSON.parse(raw);
-      return value === null || value === undefined ? fallback : value;
-    } catch (e) {
-      return fallback;
-    }
-  }
-
-  function writeJSON(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-      return true;
-    } catch (e) {
-      showMessage('تعذر حفظ البيانات في المتصفح (مساحة ممتلئة أو التخزين مغلق)', 'error');
-      return false;
-    }
-  }
-
-  function getUsers() {
-    const u = readJSON(STORE.USERS, []);
-    return Array.isArray(u) ? u : [];
-  }
-
-  function getAppts() {
-    const a = readJSON(STORE.APPTS, []);
-    return Array.isArray(a) ? a.filter((x) => x && typeof x === 'object') : [];
-  }
-
-  function getNotifs() {
-    const n = readJSON(STORE.NOTIFS, []);
-    return Array.isArray(n) ? n : [];
-  }
-
-  function getSession() {
-    try {
-      const raw = localStorage.getItem(STORE.SESSION) || sessionStorage.getItem(STORE.SESSION);
-      if (!raw) return null;
-      const s = JSON.parse(raw);
-      return s && s.userId ? s : null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function setSession(userId, remember) {
-    try {
-      const value = JSON.stringify({ userId: userId });
-      if (remember) {
-        localStorage.setItem(STORE.SESSION, value);
-        sessionStorage.removeItem(STORE.SESSION);
-      } else {
-        sessionStorage.setItem(STORE.SESSION, value);
-        localStorage.removeItem(STORE.SESSION);
-      }
-    } catch (e) { /* التخزين مغلق: الجلسة تبقى لهذه الصفحة فقط */ }
-  }
-
-  function clearSession() {
-    try {
-      localStorage.removeItem(STORE.SESSION);
-      sessionStorage.removeItem(STORE.SESSION);
-    } catch (e) { /* تجاهل */ }
-  }
-
-  /* ================= تجزئة SHA-256 نقية بـ JavaScript ================= */
-  const SHA_K = [
-    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-  ];
-
-  function utf8Bytes(str) {
-    const out = [];
-    for (const ch of str) {
-      const c = ch.codePointAt(0);
-      if (c < 0x80) {
-        out.push(c);
-      } else if (c < 0x800) {
-        out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
-      } else if (c < 0x10000) {
-        out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
-      } else {
-        out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
-      }
-    }
-    return out;
-  }
-
-  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
-
-  function sha256(str) {
-    const bytes = utf8Bytes(str);
-    const bitLen = bytes.length * 8;
-    bytes.push(0x80);
-    while (bytes.length % 64 !== 56) bytes.push(0);
-    const hi = Math.floor(bitLen / 4294967296);
-    const lo = bitLen >>> 0;
-    bytes.push(
-      (hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
-      (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255
-    );
-
-    const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
-    const W = new Array(64);
-
-    for (let off = 0; off < bytes.length; off += 64) {
-      for (let t = 0; t < 16; t++) {
-        const j = off + t * 4;
-        W[t] = (bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3];
-      }
-      for (let t = 16; t < 64; t++) {
-        const s0 = rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3);
-        const s1 = rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10);
-        W[t] = (W[t - 16] + s0 + W[t - 7] + s1) | 0;
-      }
-
-      let a = H[0], b = H[1], c = H[2], d = H[3];
-      let e = H[4], f = H[5], g = H[6], h = H[7];
-
-      for (let t = 0; t < 64; t++) {
-        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-        const ch = (e & f) ^ (~e & g);
-        const t1 = (h + S1 + ch + SHA_K[t] + W[t]) | 0;
-        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-        const maj = (a & b) ^ (a & c) ^ (b & c);
-        const t2 = (S0 + maj) | 0;
-        h = g; g = f; f = e;
-        e = (d + t1) | 0;
-        d = c; c = b; b = a;
-        a = (t1 + t2) | 0;
-      }
-
-      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0;
-      H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
-      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0;
-      H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
-    }
-    return H.map((x) => (x >>> 0).toString(16).padStart(8, '0')).join('');
-  }
-
-  /* ================= التاريخ والوقت (بالتوقيت المحلي) ================= */
-  function dueDate(a) {
-    if (!a || !/^\d{4}-\d{2}-\d{2}$/.test(a.date || '') || !/^\d{2}:\d{2}$/.test(a.time || '')) return null;
-    const parts = a.date.split('-').map(Number);
-    const tm = a.time.split(':').map(Number);
-    if (tm[0] > 23 || tm[1] > 59) return null;
-    return new Date(parts[0], parts[1] - 1, parts[2], tm[0], tm[1], 0, 0);
-  }
-
-  function reminderTime(a) {
-    const due = dueDate(a);
-    if (!due) return null;
-    const offset = Number(a.reminder);
-    if (Number.isNaN(offset) || offset < 0) return null;
-    return due.getTime() - offset * 60000;
-  }
-
-  function formatDate(dateStr) {
-    const d = dueDate({ date: dateStr, time: '00:00' });
-    return d ? d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : dateStr;
-  }
-
-  function formatDT(a) {
-    const d = dueDate(a);
-    return d ? d.toLocaleString('ar-EG', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : (a.date + ' ' + a.time);
-  }
-
-  function statusOf(a, now) {
-    if (a.completed) return 'completed';
-    const due = dueDate(a);
-    if (due && due.getTime() < (now || Date.now())) return 'overdue';
-    return 'upcoming';
-  }
-
-  /* ================= الإشعارات داخل الصفحة ================= */
-  function showMessage(text, type) {
-    const t = document.createElement('div');
-    t.className = 'toast toast-' + (type || 'info');
-    t.textContent = text;
-    $('toastContainer').appendChild(t);
-    setTimeout(() => t.remove(), 3500);
-  }
-
-  function showReminderToast(a) {
-    const t = document.createElement('div');
-    t.className = 'toast toast-reminder';
-    t.innerHTML =
-      '<div class="toast-head">⏰ تذكير موعد</div>' +
-      '<div class="toast-body"></div>' +
-      '<button type="button" class="btn small primary">تمت القراءة / إغلاق</button>';
-    t.querySelector('.toast-body').textContent = a.title + ' — ' + formatDT(a);
-    t.querySelector('button').addEventListener('click', () => t.remove());
-    $('toastContainer').appendChild(t);
-  }
-
-  function addNotification(userId, text) {
-    const list = getNotifs();
-    list.unshift({ id: uid(), userId: userId, text: text, at: Date.now(), read: false });
-    if (list.length > 50) list.length = 50;
-    writeJSON(STORE.NOTIFS, list);
-  }
-
-  function unreadCount() {
-    if (!currentUser) return 0;
-    return getNotifs().filter((n) => n.userId === currentUser.id && !n.read).length;
-  }
-
-  function updateBell() {
-    const n = unreadCount();
-    const badge = $('bellBadge');
-    badge.hidden = n === 0;
-    badge.textContent = n > 99 ? '99+' : String(n);
-    syncTitle();
-  }
-
-  function syncTitle() {
-    if (unreadCount() === 0) {
-      document.title = BASE_TITLE;
-      flashOn = false;
-      return;
-    }
-    if (!flashTimer) {
-      flashTimer = setInterval(() => {
-        if (!document.hidden || unreadCount() === 0) {
-          document.title = BASE_TITLE;
-          flashOn = false;
-          if (unreadCount() === 0) {
-            clearInterval(flashTimer);
-            flashTimer = null;
-          }
-          return;
-        }
-        flashOn = !flashOn;
-        document.title = flashOn ? '🔔 (' + unreadCount() + ') تنبيه جديد!' : BASE_TITLE;
-      }, 1000);
-    }
-  }
-
-  function renderNotifs() {
-    const items = getNotifs().filter((n) => currentUser && n.userId === currentUser.id);
-    $('notifList').innerHTML = items.length
-      ? items.map((n) =>
-          '<li class="' + (n.read ? '' : 'unread') + '">' +
-          '<span>' + escapeHTML(n.text) + '</span>' +
-          '<small>' + escapeHTML(new Date(n.at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })) + '</small>' +
-          '</li>'
-        ).join('')
-      : '<li class="empty-li">لا توجد إشعارات</li>';
-  }
-
-  function markAllRead() {
-    const all = getNotifs();
-    all.forEach((n) => { if (currentUser && n.userId === currentUser.id) n.read = true; });
-    writeJSON(STORE.NOTIFS, all);
-    updateBell();
-  }
-
-  function clearMyNotifs() {
-    const rest = getNotifs().filter((n) => !(currentUser && n.userId === currentUser.id));
-    writeJSON(STORE.NOTIFS, rest);
-    renderNotifs();
-    updateBell();
-  }
-
-  /* ================= إشعارات سطح المكتب ================= */
-  function desktopNotify(title, body) {
-    try {
-      if (!('Notification' in window)) return;
-      if (Notification.permission !== 'granted') return;
-      const n = new Notification(title, { body: body, lang: 'ar' });
-      n.onclick = () => { window.focus(); n.close(); };
-    } catch (e) {
-      /* المتصفح رفض الإشعار (مثلاً على file://) — نكمل بباقي وسائل التنبيه */
-    }
-  }
-
-  function permissionInfo() {
-    if (!('Notification' in window)) {
-      return location.protocol === 'file:'
-        ? { text: 'غير مدعوم عند الفتح كملف محلي', ok: false, disabled: true }
-        : { text: 'غير مدعوم في هذا المتصفح', ok: false, disabled: true };
-    }
-    switch (Notification.permission) {
-      case 'granted': return { text: 'مفعّل', ok: true, disabled: true };
-      case 'denied': return { text: 'محظور من إعدادات المتصفح', ok: false, disabled: false };
-      default: return { text: 'غير مفعّل', ok: false, disabled: false };
-    }
-  }
-
-  function updatePermUI() {
-    const info = permissionInfo();
-    $('notifPermText').textContent = info.text;
-    $('notifPermText').style.color = info.ok ? 'var(--success)' : 'var(--warning)';
-    $('enableNotifBtn').disabled = info.disabled;
-  }
-
-  async function requestDesktopPermission() {
-    ensureAudio();
-    if (!('Notification' in window)) {
-      showMessage('المتصفح لا يدعم إشعارات سطح المكتب', 'error');
-      return;
-    }
-    try {
-      const result = await Notification.requestPermission();
-      showMessage(result === 'granted' ? 'تم تفعيل إشعارات المتصفح' : 'لم يتم تفعيل الإشعارات، ستظهر التنبيهات داخل الصفحة', result === 'granted' ? 'success' : 'info');
-    } catch (e) {
-      showMessage('تعذر طلب الإذن من المتصفح، ستعمل التنبيهات داخل الصفحة', 'error');
-    }
-    updatePermUI();
-  }
-
-  /* ================= الصوت (Web Audio API) ================= */
-  function ensureAudio() {
-    if (audioCtx) return audioCtx;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    try {
-      audioCtx = new AC();
-    } catch (e) {
-      audioCtx = null;
-    }
-    return audioCtx;
-  }
-
-  function playChime() {
-    if (!soundOn) return;
-    const ctx = ensureAudio();
-    if (!ctx) return;
-    const play = () => {
-      const start = ctx.currentTime + 0.02;
-      [880, 1175, 880].forEach((freq, i) => {
-        const t0 = start + i * 0.22;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.0001, t0);
-        gain.gain.exponentialRampToValueAtTime(0.18, t0 + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(t0);
-        osc.stop(t0 + 0.4);
-      });
-    };
-    if (ctx.state === 'suspended') {
-      // لن يعمل قبل أول نقرة من المستخدم بسبب سياسة المتصفح، وهذا متوقع
-      ctx.resume().then(play).catch(() => {});
-    } else {
-      try { play(); } catch (e) { /* تجاهل */ }
-    }
-  }
-
-  function updateSoundBtn() {
-    $('soundBtn').textContent = soundOn ? '🔊' : '🔇';
-    $('soundBtn').title = soundOn ? 'كتم التنبيه الصوتي' : 'تفعيل التنبيه الصوتي';
-  }
-
-  /* ================= الثيم ================= */
-  function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    $('themeBtn').textContent = theme === 'light' ? '🌙' : '☀️';
-    $('themeBtn').title = theme === 'light' ? 'التبديل إلى الوضع الداكن' : 'التبديل إلى الوضع الفاتح';
-  }
-
-  /* ================= المصادقة ================= */
-  function clearAuthMessages() {
-    ['loginEmailErr', 'loginPassErr', 'rNameErr', 'rEmailErr', 'rPassErr', 'rConfirmErr'].forEach((id) => setErr(id, ''));
-    $('loginMsg').textContent = '';
-    $('registerMsg').textContent = '';
-  }
-
-  function switchTab(name) {
-    document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
-    $('loginForm').hidden = name !== 'login';
-    $('registerForm').hidden = name !== 'register';
-    clearAuthMessages();
-  }
-
-  function validateRegister(showAll) {
-    const name = $('rName').value.trim();
-    const email = normEmail($('rEmail').value);
-    const pass = $('rPass').value;
-    const conf = $('rConfirm').value;
-    const rules = [
-      ['rName', name.length >= 2 ? '' : 'الاسم يجب أن يكون حرفين على الأقل', 'rNameErr'],
-      ['rEmail', EMAIL_RE.test(email) ? '' : 'صيغة البريد الإلكتروني غير صحيحة', 'rEmailErr'],
-      ['rPass', pass.length >= 6 ? '' : 'كلمة المرور يجب ألا تقل عن 6 أحرف', 'rPassErr'],
-      ['rConfirm', conf.length > 0 && conf === pass ? '' : 'كلمتا المرور غير متطابقتين', 'rConfirmErr']
-    ];
-    let ok = true;
-    rules.forEach(([fieldId, msg, errId]) => {
-      if (msg) ok = false;
-      if (showAll || touched[fieldId]) setErr(errId, msg);
-      $(fieldId).classList.toggle('invalid', !!msg && (showAll || !!touched[fieldId]));
-    });
-    return ok;
-  }
-
-  function showAuth() {
-    currentUser = null;
-    $('appScreen').hidden = true;
-    $('authScreen').hidden = false;
-    $('notifDropdown').hidden = true;
-    document.title = BASE_TITLE;
-  }
-
-  function showApp() {
-    $('authScreen').hidden = true;
-    $('appScreen').hidden = false;
-    $('userName').textContent = currentUser.name;
-    $('userAvatar').textContent = (currentUser.name || '?').trim().charAt(0).toUpperCase();
-    updatePermUI();
-    updateSoundBtn();
-    renderAll();
-    checkReminders();
-    startLoops();
-  }
-
-  /* ================= المواعيد: عرض ================= */
-  function myAppts() {
-    return getAppts().filter((a) => currentUser && a.userId === currentUser.id);
-  }
-
-  function visibleAppts() {
-    const now = Date.now();
-    const today = todayStr();
-    let list = myAppts().filter((a) => {
-      const st = statusOf(a, now);
-      if (filters.status === 'today' && a.date !== today) return false;
-      if (filters.status === 'upcoming' && st !== 'upcoming') return false;
-      if (filters.status === 'completed' && st !== 'completed') return false;
-      if (filters.status === 'overdue' && st !== 'overdue') return false;
-      if (filters.priority !== 'all' && a.priority !== filters.priority) return false;
-      if (filters.category !== 'all' && a.category !== filters.category) return false;
-      if (filters.search) {
-        const hay = (String(a.title || '') + ' ' + String(a.description || '')).toLowerCase();
-        if (!hay.includes(filters.search)) return false;
-      }
-      return true;
-    });
-
-    list.sort((x, y) => {
-      if (filters.sort === 'priority') {
-        const d = (PRIORITY_RANK[x.priority] ?? 9) - (PRIORITY_RANK[y.priority] ?? 9);
-        if (d) return d;
-      }
-      const cx = x.completed ? 1 : 0;
-      const cy = y.completed ? 1 : 0;
-      if (cx !== cy) return cx - cy;
-      const dx = dueDate(x) ? dueDate(x).getTime() : 0;
-      const dy = dueDate(y) ? dueDate(y).getTime() : 0;
-      return dx - dy;
-    });
-    return list;
-  }
-
-  function renderStats() {
-    const mine = myAppts();
-    const today = todayStr();
-    const now = Date.now();
-    let upcoming = 0, completed = 0, overdue = 0, todayCount = 0;
-    mine.forEach((a) => {
-      const st = statusOf(a, now);
-      if (st === 'upcoming') upcoming++;
-      if (st === 'completed') completed++;
-      if (st === 'overdue') overdue++;
-      if (a.date === today) todayCount++;
-    });
-    $('statTotal').textContent = mine.length;
-    $('statToday').textContent = todayCount;
-    $('statUpcoming').textContent = upcoming;
-    $('statCompleted').textContent = completed;
-    $('statOverdue').textContent = overdue;
-  }
-
-  function cardHTML(a, status) {
-    const done = status === 'completed';
-    const statusLabel = { completed: 'مكتمل', overdue: 'متأخر', upcoming: 'قادم' }[status];
-    const reminderPill = Number(a.reminder) >= 0 && REMINDER[String(Number(a.reminder))]
-      ? '<span class="pill">🔔 ' + escapeHTML(REMINDER[String(Number(a.reminder))]) + '</span>'
-      : '';
-    return '<article class="appt prio-' + escapeHTML(a.priority) + (done ? ' is-done' : '') + '" data-id="' + escapeHTML(a.id) + '">' +
-      '<div class="appt-main">' +
-        '<button class="check' + (done ? ' on' : '') + '" data-act="toggle" type="button" aria-label="تحديد كمكتمل">' + (done ? '✓' : '') + '</button>' +
-        '<div class="appt-body">' +
-          '<h3 class="appt-title">' + escapeHTML(a.title) + '</h3>' +
-          (a.description ? '<p class="appt-desc">' + escapeHTML(a.description) + '</p>' : '') +
-          '<div class="meta">' +
-            '<span class="pill">📅 ' + escapeHTML(formatDate(a.date)) + '</span>' +
-            '<span class="pill">🕒 ' + escapeHTML(a.time) + '</span>' +
-            '<span class="pill">' + escapeHTML(CATEGORY[a.category] || 'أخرى') + '</span>' +
-            '<span class="pill prio">' + escapeHTML(PRIORITY[a.priority] || 'عادية') + '</span>' +
-            '<span class="pill st-' + status + '">' + statusLabel + '</span>' +
-            reminderPill +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="appt-actions">' +
-        '<button class="btn small" data-act="edit" type="button">تعديل</button>' +
-        '<button class="btn small danger" data-act="delete" type="button">حذف</button>' +
-      '</div>' +
-    '</article>';
-  }
-
-  function renderList() {
-    const items = visibleAppts();
-    const now = Date.now();
-    $('list').innerHTML = items.map((a) => cardHTML(a, statusOf(a, now))).join('');
-    $('emptyState').hidden = items.length > 0;
-  }
-
-  function renderAll() {
-    if (!currentUser) return;
-    renderStats();
-    renderList();
-    updateBell();
-  }
-
-  /* ================= نافذة الموعد ================= */
-  function openModal(appt) {
-    editingId = appt ? appt.id : null;
-    $('modalTitle').textContent = appt ? 'تعديل الموعد' : 'موعد جديد';
-    $('fTitle').value = appt ? appt.title : '';
-    $('fDesc').value = appt ? (appt.description || '') : '';
-    $('fDate').value = appt ? appt.date : todayStr();
-    $('fTime').value = appt ? appt.time : '';
-    $('fPriority').value = appt && PRIORITY[appt.priority] ? appt.priority : 'normal';
-    $('fCategory').value = appt && CATEGORY[appt.category] ? appt.category : 'personal';
-    $('fReminder').value = appt && REMINDER[String(Number(appt.reminder))] ? String(Number(appt.reminder)) : '15';
-    ['fTitleErr', 'fDateErr', 'fTimeErr', 'fMsg'].forEach((id) => setErr(id, ''));
-    $('apptModal').hidden = false;
-    setTimeout(() => $('fTitle').focus(), 50);
-  }
-
-  function closeModal() {
-    $('apptModal').hidden = true;
-    editingId = null;
-  }
-
-  function saveAppt(e) {
-    e.preventDefault();
-    const title = $('fTitle').value.trim();
-    const description = $('fDesc').value.trim();
-    const date = $('fDate').value;
-    const time = $('fTime').value;
-    const priority = $('fPriority').value;
-    const category = $('fCategory').value;
-    const reminder = Number($('fReminder').value);
-
-    ['fTitleErr', 'fDateErr', 'fTimeErr', 'fMsg'].forEach((id) => setErr(id, ''));
-    let ok = true;
-    if (!title) { setErr('fTitleErr', 'العنوان مطلوب'); ok = false; }
-    if (!date) { setErr('fDateErr', 'التاريخ مطلوب'); ok = false; }
-    if (!time) { setErr('fTimeErr', 'الوقت مطلوب'); ok = false; }
-    if (!ok) return;
-    if (!dueDate({ date: date, time: time })) {
-      setErr('fMsg', 'التاريخ أو الوقت غير صالح');
-      return;
-    }
-
-    const all = getAppts();
-    const now = new Date().toISOString();
-
-    if (editingId) {
-      const item = all.find((x) => x.id === editingId && x.userId === currentUser.id);
-      if (!item) {
-        showMessage('تعذر العثور على هذا الموعد', 'error');
-        closeModal();
-        return;
-      }
-      const timingChanged = item.date !== date || item.time !== time || Number(item.reminder) !== reminder;
-      Object.assign(item, { title: title, description: description, date: date, time: time, priority: priority, category: category, reminder: reminder, updatedAt: now });
-      if (timingChanged) item.isNotified = false;
-    } else {
-      all.push({
-        id: uid(),
-        userId: currentUser.id,
-        title: title,
-        description: description,
-        date: date,
-        time: time,
-        priority: priority,
-        category: category,
-        reminder: reminder,
-        completed: false,
-        isNotified: false,
-        createdAt: now,
-        updatedAt: now
-      });
-    }
-
-    const wasEditing = !!editingId;
-    if (writeJSON(STORE.APPTS, all)) {
-      closeModal();
-      showMessage(wasEditing ? 'تم تحديث الموعد' : 'تمت إضافة الموعد', 'success');
-      renderAll();
-      checkReminders();
-    }
-  }
-
-  /* ================= نافذة التأكيد ================= */
-  function openConfirm(message, onYes) {
-    $('confirmText').textContent = message;
-    confirmAction = onYes;
-    $('confirmModal').hidden = false;
-  }
-
-  function closeConfirm() {
-    $('confirmModal').hidden = true;
-    confirmAction = null;
-  }
-
-  function askDelete(a) {
-    openConfirm('هل تريد حذف الموعد "' + a.title + '"؟ لا يمكن التراجع عن هذا الإجراء.', () => {
-      const rest = getAppts().filter((x) => !(x.id === a.id && x.userId === currentUser.id));
-      if (writeJSON(STORE.APPTS, rest)) {
-        showMessage('تم حذف الموعد', 'success');
-        renderAll();
-      }
-    });
-  }
-
-  function toggleComplete(card, a) {
-    card.classList.add('flash-done');
-    setTimeout(() => {
-      const all = getAppts();
-      const item = all.find((x) => x.id === a.id && x.userId === currentUser.id);
-      if (item) {
-        item.completed = !item.completed;
-        item.updatedAt = new Date().toISOString();
-        writeJSON(STORE.APPTS, all);
-      }
-      renderAll();
-    }, 300);
-  }
-
-  /* ================= فحص التذكيرات (كل 10 ثوانٍ) ================= */
-  function fireReminder(a) {
-    const when = formatDT(a);
-    addNotification(a.userId, 'تذكير: ' + a.title + ' — ' + when);
-    showReminderToast(a);
-    playChime();
-    const body = (a.description ? a.description.slice(0, 120) + ' — ' : '') + when;
-    desktopNotify('⏰ تذكير موعد: ' + a.title, body);
-    updateBell();
-  }
-
-  function checkReminders() {
-    if (!currentUser) return;
-    const now = Date.now();
-    const all = getAppts();
-    let changed = false;
-    all.forEach((a) => {
-      if (a.userId !== currentUser.id || a.completed || a.isNotified) return;
-      const rt = reminderTime(a);
-      if (rt === null) return;
-      if (now >= rt) {
-        a.isNotified = true;
-        changed = true;
-        fireReminder(a);
-      }
-    });
-    if (changed) writeJSON(STORE.APPTS, all);
-  }
-
-  function startLoops() {
-    if (!reminderTimer) reminderTimer = setInterval(checkReminders, 10000);
-    if (!refreshTimer) refreshTimer = setInterval(() => { if (currentUser) renderAll(); }, 60000);
-  }
-
-  /* ================= نسخ احتياطي: تصدير واستيراد ================= */
-  function exportAppts() {
-    const payload = {
-      app: 'todo-appointments',
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      items: myAppts()
-    };
-    try {
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'appointments-' + todayStr() + '.json';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showMessage('تم تجهيز ملف النسخة الاحتياطية', 'success');
-    } catch (e) {
-      showMessage('تعذر تصدير البيانات', 'error');
-    }
-  }
-
-  function normalizeItem(raw) {
-    if (!raw || typeof raw !== 'object') return null;
-    const title = String(raw.title || '').trim().slice(0, 120);
-    if (!title) return null;
-    const date = String(raw.date || '');
-    const time = String(raw.time || '');
-    if (!dueDate({ date: date, time: time })) return null;
-    let reminder = Number(raw.reminder);
-    if (!REMINDER[String(reminder)]) reminder = 15;
-    const item = {
-      id: uid(),
-      userId: currentUser.id,
-      title: title,
-      description: String(raw.description || '').slice(0, 500),
-      date: date,
-      time: time,
-      priority: PRIORITY[raw.priority] ? raw.priority : 'normal',
-      category: CATEGORY[raw.category] ? raw.category : 'other',
-      reminder: reminder,
-      completed: raw.completed === true,
-      isNotified: false,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    };
-    const rt = reminderTime(item);
-    item.isNotified = rt !== null && rt < Date.now();
-    return item;
-  }
-
-  function importFile(file) {
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const data = JSON.parse(String(reader.result || ''));
-        const items = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : null);
-        if (!items) {
-          showMessage('الملف لا يحتوي على مواعيد صالحة', 'error');
-          return;
-        }
-        const normalized = items.map(normalizeItem).filter(Boolean);
-        if (!normalized.length) {
-          showMessage('لا توجد مواعيد صالحة داخل الملف', 'error');
-          return;
-        }
-        if (writeJSON(STORE.APPTS, getAppts().concat(normalized))) {
-          showMessage('تم استيراد ' + normalized.length + ' موعد', 'success');
-          renderAll();
-          checkReminders();
-        }
-      } catch (e) {
-        showMessage('ملف JSON غير صالح', 'error');
-      }
-    };
-    reader.onerror = () => showMessage('تعذر قراءة الملف', 'error');
-    reader.readAsText(file);
-  }
-
-  /* ================= ربط الأحداث ================= */
-  function bindEvents() {
-    // تبويبات الدخول
-    document.querySelectorAll('.tab').forEach((btn) => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
-    // إظهار / إخفاء كلمة المرور
-    document.querySelectorAll('[data-eye]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const input = $(btn.dataset.eye);
-        const reveal = input.type === 'password';
-        input.type = reveal ? 'text' : 'password';
-        btn.textContent = reveal ? 'إخفاء' : 'إظهار';
-      });
-    });
-
-    // التحقق اللحظي من التسجيل
-    ['rName', 'rEmail', 'rPass', 'rConfirm'].forEach((id) => {
-      $(id).addEventListener('input', () => {
-        touched[id] = true;
-        validateRegister(false);
-      });
-    });
-
-    // تسجيل الدخول
-    $('loginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      ensureAudio();
-      setErr('loginEmailErr', '');
-      setErr('loginPassErr', '');
-      $('loginMsg').textContent = '';
-      const email = normEmail($('loginEmail').value);
-      const pass = $('loginPass').value;
-      let ok = true;
-      if (!EMAIL_RE.test(email)) { setErr('loginEmailErr', 'صيغة البريد الإلكتروني غير صحيحة'); ok = false; }
-      if (!pass) { setErr('loginPassErr', 'كلمة المرور مطلوبة'); ok = false; }
-      if (!ok) return;
-
-      const user = getUsers().find((u) => u.email === email);
-      if (!user) {
-        setErr('loginEmailErr', 'هذا البريد غير مسجل. يمكنك إنشاء حساب جديد من تبويب "إنشاء حساب جديد".');
-        return;
-      }
-      if (sha256((user.salt || '') + pass) !== user.hash) {
-        setErr('loginPassErr', 'كلمة المرور غير صحيحة، حاول مرة أخرى.');
-        return;
-      }
-      currentUser = user;
-      setSession(user.id, $('rememberMe').checked);
-      $('loginPass').value = '';
-      showApp();
-      showMessage('أهلاً بك يا ' + user.name, 'success');
-    });
-
-    // إنشاء حساب
-    $('registerForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      ensureAudio();
-      ['rName', 'rEmail', 'rPass', 'rConfirm'].forEach((id) => { touched[id] = true; });
-      if (!validateRegister(true)) return;
-
-      const email = normEmail($('rEmail').value);
-      const users = getUsers();
-      if (users.some((u) => u.email === email)) {
-        setErr('rEmailErr', 'هذا البريد الإلكتروني مسجل مسبقاً');
-        $('rEmail').classList.add('invalid');
-        return;
-      }
-      const salt = uid() + uid();
-      const user = {
-        id: uid(),
-        name: $('rName').value.trim(),
-        email: email,
-        salt: salt,
-        hash: sha256(salt + $('rPass').value),
-        createdAt: new Date().toISOString()
-      };
-      users.push(user);
-      if (!writeJSON(STORE.USERS, users)) return;
-
-      currentUser = user;
-      setSession(user.id, false);
-      ['rName', 'rEmail', 'rPass', 'rConfirm'].forEach((id) => { $(id).value = ''; touched[id] = false; });
-      showApp();
-      showMessage('تم إنشاء الحساب بنجاح، أهلاً ' + user.name, 'success');
-    });
-
-    // تسجيل الخروج
-    $('logoutBtn').addEventListener('click', () => {
-      clearSession();
-      showAuth();
-      switchTab('login');
-      showMessage('تم تسجيل الخروج', 'info');
-    });
-
-    // الإشعارات
-    $('bellBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      const dd = $('notifDropdown');
-      const opening = dd.hidden;
-      dd.hidden = !opening;
-      if (opening) {
-        renderNotifs();
-        markAllRead();
-      }
-    });
-    $('clearNotifsBtn').addEventListener('click', clearMyNotifs);
-    document.addEventListener('click', (e) => {
-      if (!$('notifDropdown').hidden && !e.target.closest('.bell-wrap')) {
-        $('notifDropdown').hidden = true;
-      }
-    });
-    $('enableNotifBtn').addEventListener('click', requestDesktopPermission);
-
-    // الصوت والثيم
-    $('soundBtn').addEventListener('click', () => {
-      ensureAudio();
-      soundOn = !soundOn;
-      writeJSON(STORE.SOUND, soundOn);
-      updateSoundBtn();
-      if (soundOn) playChime();
-    });
-    $('themeBtn').addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      const next = current === 'light' ? 'dark' : 'light';
-      writeJSON(STORE.THEME, next);
-      applyTheme(next);
-    });
-
-    // عند عودة المستخدم للصفحة: الرجوع للعنوان الطبيعي
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) document.title = BASE_TITLE;
-    });
-
-    // أول نقرة تفعّل الصوت (سياسة المتصفح)
-    document.addEventListener('pointerdown', () => { ensureAudio(); }, { once: true });
-
-    // الإضافة والبحث والفلاتر
-    $('addBtn').addEventListener('click', () => openModal(null));
-    $('apptForm').addEventListener('submit', saveAppt);
-    $('cancelApptBtn').addEventListener('click', closeModal);
-    $('apptModal').addEventListener('click', (e) => { if (e.target.id === 'apptModal') closeModal(); });
-
-    $('confirmYes').addEventListener('click', () => {
-      const fn = confirmAction;
-      closeConfirm();
-      if (typeof fn === 'function') fn();
-    });
-    $('confirmNo').addEventListener('click', closeConfirm);
-    $('confirmModal').addEventListener('click', (e) => { if (e.target.id === 'confirmModal') closeConfirm(); });
-
-    $('searchInput').addEventListener('input', (e) => {
-      filters.search = e.target.value.trim().toLowerCase();
-      renderList();
-    });
-    $('priorityFilter').addEventListener('change', (e) => { filters.priority = e.target.value; renderList(); });
-    $('categoryFilter').addEventListener('change', (e) => { filters.category = e.target.value; renderList(); });
-    $('sortSelect').addEventListener('change', (e) => { filters.sort = e.target.value; renderList(); });
-    document.querySelectorAll('#statusChips .chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        filters.status = chip.dataset.status;
-        document.querySelectorAll('#statusChips .chip').forEach((c) => c.classList.toggle('active', c === chip));
-        renderList();
-      });
-    });
-
-    // أزرار البطاقات (تفويض الأحداث)
-    $('list').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-act]');
-      if (!btn || !currentUser) return;
-      const card = btn.closest('.appt');
-      if (!card) return;
-      const a = getAppts().find((x) => x.id === card.dataset.id && x.userId === currentUser.id);
-      if (!a) return;
-      const act = btn.dataset.act;
-      if (act === 'toggle') toggleComplete(card, a);
-      else if (act === 'edit') openModal(a);
-      else if (act === 'delete') askDelete(a);
-    });
-
-    // تصدير واستيراد
-    $('exportBtn').addEventListener('click', exportAppts);
-    $('importInput').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (file) importFile(file);
-      e.target.value = '';
-    });
-
-    // مفتاح Escape يغلق النوافذ
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (!$('apptModal').hidden) closeModal();
-        if (!$('confirmModal').hidden) closeConfirm();
-        $('notifDropdown').hidden = true;
-      }
-    });
-  }
-
-  /* ================= بدء التشغيل ================= */
-  function init() {
-    applyTheme(readJSON(STORE.THEME, 'dark') === 'light' ? 'light' : 'dark');
-    soundOn = readJSON(STORE.SOUND, true) !== false;
-    bindEvents();
-    updateSoundBtn();
-
-    const session = getSession();
-    if (session) {
-      const user = getUsers().find((u) => u.id === session.userId);
-      if (user) {
-        currentUser = user;
-        showApp();
-        return;
-      }
-      clearSession();
-    }
-    showAuth();
-  }
-
-  init();
-})();
-</script>
+<!-- مكتبة Supabase (UMD) من CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<!-- إعدادات المشروع: انسخ config.example.js إلى config.js وعدّله -->
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
